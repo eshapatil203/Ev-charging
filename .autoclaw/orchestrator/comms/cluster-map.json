@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "epoch": 0,
+  "term": 0,
+  "active_manager": {
+    "instance_id": "orchestrator-loop-0116b1",
+    "acquired_at": "2026-06-30T11:56:48.083Z",
+    "lease_heartbeat": "2026-06-30T12:04:55.495Z",
+    "lease_expires": "2026-06-30T12:06:25.495Z"
+  },
+  "standbys": [],
+  "monitors": [],
+  "quorum_size": 1,
+  "fenced": []
+}

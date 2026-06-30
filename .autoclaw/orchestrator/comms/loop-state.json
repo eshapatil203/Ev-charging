@@ -1,0 +1,10 @@
+{
+  "tick": 16,
+  "startedAt": "2026-06-30T11:56:45.909Z",
+  "lastTickAt": "2026-06-30T12:04:55.032Z",
+  "totalAgentsSeen": 1,
+  "totalTicks": 16,
+  "totalErrors": 1,
+  "totalDispatches": 2,
+  "vendorStats": {}
+}

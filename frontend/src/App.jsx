@@ -8,6 +8,7 @@ import SearchStation from "./pages/SearchStation";
 import ResetPassword from "./pages/ResetPassword";
 import Profile from "./pages/Profile";
 import BookingPage from "./pages/BookingPage";
+import PaymentPage from "./pages/PaymentPage";
 import MyBookings from "./pages/MyBookings";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/book/:stationId" element={<BookingPage />} />
+        <Route path="/payment" element={<PaymentPage />} />
         <Route path="/my-bookings" element={<MyBookings />} />
       </Routes>
     </BrowserRouter>

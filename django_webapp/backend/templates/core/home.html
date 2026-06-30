@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Django Web App</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Django setup ready</p>
+      <h1>Welcome to your Django web app</h1>
+      <p class="lead">
+        This starter project has routing, templates, static files, SQLite, and the admin panel ready for development.
+      </p>
+      <div class="actions">
+        <a href="/admin/" class="button">Open Admin</a>
+        <a href="https://docs.djangoproject.com/" class="button secondary">Django Docs</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

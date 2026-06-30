@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import PaymentSection, {
+import PaymentSection from "../components/PaymentSection";
+import {
   initialPaymentState,
   validatePaymentDetails
-} from "../components/PaymentSection";
+} from "../components/paymentUtils";
 import "./Profile.css";
 
 const initialStationForm = {
@@ -32,7 +33,7 @@ const initialStationForm = {
 export default function Profile() {
   const navigate = useNavigate();
   const storedUser = JSON.parse(localStorage.getItem("user") || "null");
-  const [user, setUser] = useState(storedUser);
+  const [user] = useState(storedUser);
   const [stations, setStations] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [allStations, setAllStations] = useState([]);
@@ -159,13 +160,6 @@ export default function Profile() {
       console.error(err);
       setStationError(err.message || "Something went wrong.");
     }
-  };
-
-  const openBooking = () => {
-    setBookingError("");
-    setBookingSuccess("");
-    setPaymentForm(initialPaymentState);
-    setShowBooking(true);
   };
 
   const closeBooking = () => {

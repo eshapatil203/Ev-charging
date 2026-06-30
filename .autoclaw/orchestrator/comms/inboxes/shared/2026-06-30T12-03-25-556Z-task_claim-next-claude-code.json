@@ -1,0 +1,14 @@
+{
+  "id": "msg-claim-next-claude-code-mr0llfxw",
+  "from": "orchestrator-loop",
+  "to": "shared",
+  "type": "task_claim",
+  "timestamp": "2026-06-30T12:03:25.556Z",
+  "task_id": "next-claude-code",
+  "payload": {
+    "vendor": "claude-code",
+    "priority": "low"
+  },
+  "requires_response": true,
+  "expires_at": "2026-06-30T12:33:25.556Z"
+}

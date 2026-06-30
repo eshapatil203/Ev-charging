@@ -1,9 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import PaymentSection, {
-  initialPaymentState,
-  validatePaymentDetails
-} from "../components/PaymentSection";
 import "./BookingPage.css";
 
 export default function BookingPage() {
@@ -17,10 +13,8 @@ export default function BookingPage() {
   const [vehicleNumber, setVehicleNumber] = useState("");
   const [chargerType, setChargerType] = useState("");
   const [connectorType, setConnectorType] = useState("");
-  const [totalAmount, setTotalAmount] = useState(0);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [paymentForm, setPaymentForm] = useState(initialPaymentState);
 
   // localStorage se user
   const user = JSON.parse(localStorage.getItem("user"));
@@ -46,7 +40,7 @@ export default function BookingPage() {
       });
   }, [stationId]);
 
-  useEffect(() => {
+  const totalAmount = useMemo(() => {
     if (station && startTime && endTime && hasValidPrice) {
       const start = new Date(`2000-01-01T${startTime}`);
       const end = new Date(`2000-01-01T${endTime}`);
@@ -54,32 +48,11 @@ export default function BookingPage() {
       if (end > start) {
         const diffMs = end - start;
         const diffHours = diffMs / (1000 * 60 * 60);
-        const amount = diffHours * pricePerHour;
-        setTotalAmount(amount);
-      } else {
-        setTotalAmount(0);
+        return diffHours * pricePerHour;
       }
-    } else {
-      setTotalAmount(0);
     }
+    return 0;
   }, [startTime, endTime, station, hasValidPrice, pricePerHour]);
-
-  const handlePaymentChange = (e) => {
-    const { name, value } = e.target;
-    setPaymentForm((prev) => ({
-      ...prev,
-      method: name === "paymentMethod" ? value : prev.method,
-      [name === "paymentMethod" ? "method" : name]:
-        name === "cardNumber" || name === "walletNumber" || name === "cvv"
-          ? value.replace(/\D/g, "")
-          : name === "expiry"
-            ? value
-                .replace(/[^\d]/g, "")
-                .slice(0, 4)
-                .replace(/(\d{2})(\d{0,2})/, (_, mm, yy) => (yy ? `${mm}/${yy}` : mm))
-            : value
-    }));
-  };
 
   const handleBooking = async (e) => {
     e.preventDefault();
@@ -106,12 +79,6 @@ export default function BookingPage() {
       return;
     }
 
-    const paymentError = validatePaymentDetails(paymentForm, totalAmount);
-    if (paymentError) {
-      setError(paymentError);
-      return;
-    }
-
     const bookingData = {
       userId: user.id,
       stationId: parseInt(stationId),
@@ -123,31 +90,19 @@ export default function BookingPage() {
       vehicleNumber,
     };
 
-    try {
-      const response = await fetch("http://localhost:8081/api/bookings", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bookingData),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || "Booking failed");
+    navigate("/payment", {
+      state: {
+        bookingData,
+        totalAmount,
+        station: {
+          stationName: station.stationName,
+          address: station.address,
+          city: station.city,
+          state: station.state,
+          pricePerHour
+        }
       }
-
-      const result = await response.json();
-      setMessage(result.message || "Payment successful and booking confirmed");
-      setPaymentForm(initialPaymentState);
-
-      setTimeout(() => {
-        navigate("/my-bookings");
-      }, 1500);
-    } catch (err) {
-      console.error(err);
-      setError(err.message || "Booking failed");
-    }
+    });
   };
 
   if (error && !station) {
@@ -248,14 +203,8 @@ export default function BookingPage() {
               <p>{hasValidPrice ? `Rs. ${totalAmount.toFixed(2)}` : "Price not available"}</p>
             </div>
 
-            <PaymentSection
-              amount={totalAmount}
-              paymentState={paymentForm}
-              onChange={handlePaymentChange}
-            />
-
             <button type="submit" className="book-btn" disabled={!hasValidPrice}>
-              Pay & Confirm Booking
+              Continue to Payment
             </button>
           </form>
         </div>

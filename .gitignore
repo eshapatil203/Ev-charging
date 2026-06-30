@@ -5,3 +5,7 @@ frontend/dist/
 target/
 *.log
 .env
+django_webapp/.venv/
+django_webapp/db.sqlite3
+django_webapp/**/__pycache__/
+django_webapp/**/*.pyc

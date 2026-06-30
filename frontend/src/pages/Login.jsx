@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../firebase";
-import { sendPasswordResetEmail } from "firebase/auth";
 export default function Login() {
   const navigate = useNavigate();
 
